@@ -22,18 +22,21 @@ const education = [
 ];
 
 const certifications = [
-  { name: "Oracle Cloud Infrastructure Certified Foundations Associate", org: "Oracle", accent: "#c85635", link: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=B6A1D0A5370B2EB9EB273914BCC136E13F9AB4858F128F572A303840CAFF7A60" },
-  { name: "Gemini Certified University Student", org: "Google for Education", accent: "#cfc9bc", link: "https://www.credential.net/4a181fdd-d149-4031-8ae5-31b253325631" },
-  { name: "CRUD Operations in MongoDB", org: "MongoDB", accent: "#c85635", link: "https://www.credly.com/badges/69b46f5f-7a40-43ec-832a-ecc66f5e07e7/public_url" },
-  { name: "MongoDB Indexing Design Fundamentals", org: "MongoDB", accent: "#cfc9bc", link: "https://www.credly.com/badges/295a6983-9f31-4551-96b7-5537ab054e24/public_url" },
-  { name: "AI Upskilling Certificate: Technical Foundations", org: "Qualcomm Technologies, Inc.", accent: "#c85635", link: "https://www.credly.com/badges/5a0bbe4b-6851-4879-9842-530e98370aef/public_url" },
-  { name: "AI Fundamentals with IBM SkillsBuild", org: "Cisco", accent: "#cfc9bc", link: "https://www.credly.com/badges/0019571d-8899-4f92-8ea7-c406e5792013/public_url" },
-  { name: "Artificial Intelligence Fundamentals", org: "IBM SkillsBuild", accent: "#c85635", link: "https://www.credly.com/badges/885aa147-d1d4-4701-b54d-42ff3c03c175/public_url" },
-  { name: "Python for Data Science", org: "IBM", accent: "#cfc9bc", link: "https://www.credly.com/badges/f84de759-12b8-48e2-8382-5ce61ff3b2b6/public_url" },
-  { name: "Microsoft Elevate AICTE: Power BI, AI & ML, Azure", org: "Microsoft × AICTE", accent: "#c85635" },
-  { name: "TCS iON Career Edge", org: "TCS", accent: "#cfc9bc" },
-  { name: "Cybersecurity Job Simulation", org: "Deloitte", accent: "#c85635" },
-  { name: "Data Science Certification", org: "HP LIFE", accent: "#cfc9bc" },
+  { name: "Oracle Cloud Infrastructure Certified Architect Associate", org: "Oracle", accent: "#c85635", link: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=F85DB6E4BB0B3668597E503F925FB08B4C01EBABCB9297AC587D2EBF2A5C87ED" },
+  { name: "Oracle Cloud Infrastructure Certified Foundations Associate", org: "Oracle", accent: "#cfc9bc", link: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=B6A1D0A5370B2EB9EB273914BCC136E13F9AB4858F128F572A303840CAFF7A60" },
+  { name: "Gemini Certified University Student", org: "Google for Education", accent: "#c85635", link: "https://www.credential.net/4a181fdd-d149-4031-8ae5-31b253325631" },
+  { name: "CRUD Operations in MongoDB", org: "MongoDB", accent: "#cfc9bc", link: "https://www.credly.com/badges/69b46f5f-7a40-43ec-832a-ecc66f5e07e7/public_url" },
+  { name: "MongoDB Indexing Design Fundamentals", org: "MongoDB", accent: "#c85635", link: "https://www.credly.com/badges/295a6983-9f31-4551-96b7-5537ab054e24/public_url" },
+  { name: "AI Upskilling Certificate: Technical Foundations", org: "Qualcomm Technologies, Inc.", accent: "#cfc9bc", link: "https://www.credly.com/badges/5a0bbe4b-6851-4879-9842-530e98370aef/public_url" },
+  { name: "AI Fundamentals with IBM SkillsBuild", org: "Cisco", accent: "#c85635", link: "https://www.credly.com/badges/0019571d-8899-4f92-8ea7-c406e5792013/public_url" },
+  { name: "Artificial Intelligence Fundamentals", org: "IBM SkillsBuild", accent: "#cfc9bc", link: "https://www.credly.com/badges/885aa147-d1d4-4701-b54d-42ff3c03c175/public_url" },
+  { name: "Python for Data Science", org: "IBM", accent: "#c85635", link: "https://www.credly.com/badges/f84de759-12b8-48e2-8382-5ce61ff3b2b6/public_url" },
+  { name: "SOAR - AI to Acquire (NSQF Level 3)", org: "Skill India Digital", accent: "#cfc9bc", link: "https://api-fe.skillindiadigital.gov.in/api/registry-course/getCertificatePresignedUrl/2026011972474186-51c04ab8-e0a2-451c-90fd-5f64b3a50d37" },
+  { name: "HP Data Science & Analytics", org: "HP LIFE", accent: "#c85635", link: "https://www.life-global.org/certificate/5ab1fe75-b044-4331-8bc2-3d5695d0dca6" },
+  { name: "Deloitte Australia - Cyber Job Simulation", org: "Deloitte Australia (Forage)", accent: "#cfc9bc", link: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/E9pA6qsdbeyEkp3ti_9PBTqmSxAf6zZTseP_696a01b32e40c7c03cee9f61_1768557076031_completion_certificate.pdf" },
+  { name: "Deloitte Australia - Technology Job Simulation", org: "Deloitte Australia (Forage)", accent: "#c85635", link: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_696a01b32e40c7c03cee9f61_1768557786670_completion_certificate.pdf" },
+  { name: "Microsoft Elevate AICTE: Power BI, AI & ML, Azure", org: "Microsoft × AICTE", accent: "#cfc9bc" },
+  { name: "TCS iON Career Edge", org: "TCS", accent: "#c85635" },
 ];
 
 export default function Education() {
