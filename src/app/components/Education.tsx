@@ -22,14 +22,18 @@ const education = [
 ];
 
 const certifications = [
-  { name: "Gemini Certified University Student", org: "Google for Education", accent: "#a0f0c8", link: "https://www.credential.net/4a181fdd-d149-4031-8ae5-31b253325631" },
-  { name: "Oracle Cloud Infrastructure Certified Foundations Associate", org: "Oracle", accent: "#f0d8a0", link: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=B6A1D0A5370B2EB9EB273914BCC136E13F9AB4858F128F572A303840CAFF7A60" },
-  { name: "Microsoft Elevate AICTE: Power BI, AI & ML, Azure", org: "Microsoft × AICTE", accent: "#7b6ef6" },
-  { name: "TCS iON Career Edge", org: "TCS", accent: "#7b6ef6" },
-  { name: "Cybersecurity Job Simulation", org: "Deloitte", accent: "#f0a0c8" },
-  { name: "AI Fundamentals", org: "Cisco & IBM", accent: "#f0d8a0" },
-  { name: "AI Upskilling Program", org: "Qualcomm Academy", accent: "#a0d4f0" },
-  { name: "Data Science Certification", org: "HP LIFE", accent: "#c8f0a0" },
+  { name: "Oracle Cloud Infrastructure Certified Foundations Associate", org: "Oracle", accent: "#c85635", link: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=B6A1D0A5370B2EB9EB273914BCC136E13F9AB4858F128F572A303840CAFF7A60" },
+  { name: "Gemini Certified University Student", org: "Google for Education", accent: "#cfc9bc", link: "https://www.credential.net/4a181fdd-d149-4031-8ae5-31b253325631" },
+  { name: "CRUD Operations in MongoDB", org: "MongoDB", accent: "#c85635", link: "https://www.credly.com/badges/69b46f5f-7a40-43ec-832a-ecc66f5e07e7/public_url" },
+  { name: "MongoDB Indexing Design Fundamentals", org: "MongoDB", accent: "#cfc9bc", link: "https://www.credly.com/badges/295a6983-9f31-4551-96b7-5537ab054e24/public_url" },
+  { name: "AI Upskilling Certificate: Technical Foundations", org: "Qualcomm Technologies, Inc.", accent: "#c85635", link: "https://www.credly.com/badges/5a0bbe4b-6851-4879-9842-530e98370aef/public_url" },
+  { name: "AI Fundamentals with IBM SkillsBuild", org: "Cisco", accent: "#cfc9bc", link: "https://www.credly.com/badges/0019571d-8899-4f92-8ea7-c406e5792013/public_url" },
+  { name: "Artificial Intelligence Fundamentals", org: "IBM SkillsBuild", accent: "#c85635", link: "https://www.credly.com/badges/885aa147-d1d4-4701-b54d-42ff3c03c175/public_url" },
+  { name: "Python for Data Science", org: "IBM", accent: "#cfc9bc", link: "https://www.credly.com/badges/f84de759-12b8-48e2-8382-5ce61ff3b2b6/public_url" },
+  { name: "Microsoft Elevate AICTE: Power BI, AI & ML, Azure", org: "Microsoft × AICTE", accent: "#c85635" },
+  { name: "TCS iON Career Edge", org: "TCS", accent: "#cfc9bc" },
+  { name: "Cybersecurity Job Simulation", org: "Deloitte", accent: "#c85635" },
+  { name: "Data Science Certification", org: "HP LIFE", accent: "#cfc9bc" },
 ];
 
 export default function Education() {
