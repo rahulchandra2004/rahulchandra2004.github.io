@@ -15,11 +15,11 @@ import ContactFooterSection from "./components/ContactFooterSection";
 export default function Home() {
   const [preloadDone, setPreloadDone] = useState(false);
 
-  // Safety fallback: reveal navbar after 1.8s if preloader animation is interrupted
+  // Safety fallback: reveal navbar after 3.0s if preloader animation is interrupted
   useEffect(() => {
     const timer = setTimeout(() => {
       setPreloadDone(true);
-    }, 1800);
+    }, 3000);
     return () => clearTimeout(timer);
   }, []);
 

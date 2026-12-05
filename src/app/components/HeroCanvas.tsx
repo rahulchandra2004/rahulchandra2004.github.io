@@ -191,8 +191,8 @@ function generateParticles(faceImg: HTMLImageElement, width: number, bottomFract
   const addParticle = (x: number, y: number, b: number, isDust: boolean) => {
     home.push(x, y);
     air.push(Math.random() * 1.2 - 0.1, Math.random() * 1.2 - 0.1, Math.random());
-    const delay = 0.1 + Math.random() * 0.7 + y * 0.35;
-    const dur = 1.15 + Math.random() * 0.45;
+    const delay = 0.2 + Math.random() * 1.1 + y * 0.45;
+    const dur = 1.65 + Math.random() * 0.65;
     info.push(b, delay, dur, Math.random());
     cellAttr.push(cell, isDust ? 1 : 0);
   };
@@ -478,10 +478,11 @@ export default function HeroCanvas({
       animId = requestAnimationFrame(render);
     };
 
-    // Load asset
+    // Load asset and start reveal clock only once the image is ready
     loadImg(src)
       .then((mainImg) => {
         faceImage = mainImg;
+        startTimeRef.current = performance.now() / 1000 - (reducedMotion ? 100 : 0);
         rebuildParticles();
       })
       .catch((err) => {

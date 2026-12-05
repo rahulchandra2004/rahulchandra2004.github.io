@@ -57,16 +57,19 @@ export default function HeroSection({ onPreloadComplete }: HeroSectionProps) {
         else {
           img.onload = done;
           img.onerror = done;
-          setTimeout(done, 600);
+          setTimeout(done, 1200);
         }
       }),
     [heroMaskImg]
   );
 
-  // Start scramble immediately on mount
+  // Brief initial hold on RAHUL before scrambling to PORTFOLIO
   useEffect(() => {
-    setScrambleStarted(true);
-    setInitialOverlayVisible(false);
+    const timer = setTimeout(() => {
+      setScrambleStarted(true);
+      setInitialOverlayVisible(false);
+    }, 200);
+    return () => clearTimeout(timer);
   }, []);
 
   // Text flip / scramble animation from RAHUL to PORTFOLIO
@@ -110,27 +113,28 @@ export default function HeroSection({ onPreloadComplete }: HeroSectionProps) {
               containerRef.current,
               {
                 top: isMobile ? "72%" : "74%",
-                duration: 0.9,
+                duration: 1.4,
                 ease: "power3.inOut",
-              }
+              },
+              "+=0.1"
             );
 
             tl.fromTo(
               [roleTextRef.current, actionBtnsRef.current],
-              { y: 24, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.65, stagger: 0.1, ease: "power3.out" },
-              "-=0.55"
+              { y: 26, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.9, stagger: 0.15, ease: "power3.out" },
+              "-=0.85"
             );
 
-            tl.call(() => setCanvasPlay(true), undefined, "-=0.7");
+            tl.call(() => setCanvasPlay(true), undefined, "-=1.0");
 
             const offset = isMobile ? Math.min(32, window.innerWidth * 0.08) : Math.min(360, window.innerWidth * 0.24);
-            tl.to(leftHalfRef.current, { x: -offset, duration: 0.9, ease: "power3.out" }, "<");
-            tl.to(rightHalfRef.current, { x: offset, duration: 0.9, ease: "power3.out" }, "<");
+            tl.to(leftHalfRef.current, { x: -offset, duration: 1.4, ease: "power3.out" }, "<");
+            tl.to(rightHalfRef.current, { x: offset, duration: 1.4, ease: "power3.out" }, "<");
           });
         }
-        step += 0.5;
-      }, 30);
+        step += 1 / 3;
+      }, 42);
     });
 
     return () => {
