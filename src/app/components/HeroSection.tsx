@@ -28,7 +28,7 @@ export default function HeroSection({ onPreloadComplete }: HeroSectionProps) {
     onCompleteRef.current = onPreloadComplete;
   }, [onPreloadComplete]);
 
-  const heroMaskImg = "/assets/rahul_hero.png?v=sunglasses_grey_v5";
+  const heroMaskImg = "/assets/rahul_hero.webp?v=sunglasses_grey_v6";
   const thumbs = useMemo(
     () => [
       "/assets/ecommerce-DVISmkX7.jpg",
@@ -39,17 +39,25 @@ export default function HeroSection({ onPreloadComplete }: HeroSectionProps) {
     []
   );
 
-  // Preload main image
+  // Preload main image (with safety timeout so slow networks never stall hero animation)
   const imgPreloaded = useMemo(
     () =>
       new Promise<void>((resolve) => {
         if (typeof window === "undefined") return resolve();
+        let settled = false;
+        const done = () => {
+          if (!settled) {
+            settled = true;
+            resolve();
+          }
+        };
         const img = new Image();
         img.src = heroMaskImg;
-        if (img.complete) resolve();
+        if (img.complete) done();
         else {
-          img.onload = () => resolve();
-          img.onerror = () => resolve();
+          img.onload = done;
+          img.onerror = done;
+          setTimeout(done, 1200);
         }
       }),
     [heroMaskImg]
