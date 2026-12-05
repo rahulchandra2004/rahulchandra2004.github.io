@@ -11,6 +11,7 @@ if (typeof window !== "undefined") {
 
 export default function ContactFooterSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const [loadVideo, setLoadVideo] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -22,6 +23,17 @@ export default function ContactFooterSection() {
   useEffect(() => {
     const sec = sectionRef.current;
     if (!sec) return;
+
+    const videoObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLoadVideo(true);
+          videoObserver.disconnect();
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    videoObserver.observe(sec);
 
     const ctx = gsap.context(() => {
       const card = sec.querySelector("[data-contact-card]");
@@ -43,7 +55,10 @@ export default function ContactFooterSection() {
       }
     }, sec);
 
-    return () => ctx.revert();
+    return () => {
+      videoObserver.disconnect();
+      ctx.revert();
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -96,16 +111,17 @@ export default function ContactFooterSection() {
       id="contact"
       className="relative min-h-screen text-white font-sans flex flex-col justify-between overflow-hidden [clip-path:inset(0)]"
     >
-      {/* Background Ambience Video */}
+      {/* Background Ambience Video (lazy-loaded near viewport) */}
       <video
         autoPlay
         loop
         muted
         playsInline
+        preload="none"
         aria-hidden="true"
         className="fixed top-0 left-0 w-full h-[100vh] object-cover z-0"
       >
-        <source src="/assets/contact_bg-BZTj-iD6.mp4" type="video/mp4" />
+        {loadVideo && <source src="/assets/contact_bg-BZTj-iD6.mp4" type="video/mp4" />}
       </video>
 
       {/* Scrim Overlays */}

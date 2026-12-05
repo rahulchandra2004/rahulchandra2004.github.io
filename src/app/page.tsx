@@ -1,25 +1,27 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
-import Mantra from "./components/Mantra";
-import IntroSection from "./components/IntroSection";
-import ExperienceSection from "./components/ExperienceSection";
-import HackathonsSection from "./components/HackathonsSection";
-import ServicesSection from "./components/ServicesSection";
-import SelectedWorkSection from "./components/SelectedWorkSection";
-import CredentialsSection from "./components/CredentialsSection";
-import ContactFooterSection from "./components/ContactFooterSection";
+
+const Mantra = dynamic(() => import("./components/Mantra"));
+const IntroSection = dynamic(() => import("./components/IntroSection"));
+const ExperienceSection = dynamic(() => import("./components/ExperienceSection"));
+const HackathonsSection = dynamic(() => import("./components/HackathonsSection"));
+const ServicesSection = dynamic(() => import("./components/ServicesSection"));
+const SelectedWorkSection = dynamic(() => import("./components/SelectedWorkSection"));
+const CredentialsSection = dynamic(() => import("./components/CredentialsSection"));
+const ContactFooterSection = dynamic(() => import("./components/ContactFooterSection"));
 
 export default function Home() {
   const [preloadDone, setPreloadDone] = useState(false);
 
-  // Safety fallback: reveal full page after 5.5s if preloader animation is interrupted
+  // Safety fallback: reveal full page after 3.2s if preloader animation is interrupted
   useEffect(() => {
     const timer = setTimeout(() => {
       setPreloadDone(true);
-    }, 5500);
+    }, 3200);
     return () => clearTimeout(timer);
   }, []);
 

@@ -198,16 +198,39 @@ function generateParticles(faceImg: HTMLImageElement, width: number, bottomFract
   };
 
   const luminance = new Float32Array(cols * rows);
+  const hist = new Int32Array(256);
+  let validCount = 0;
   for (let i = 0; i < cols * rows; i++) {
     const idx = i * 4;
-    luminance[i] =
+    const l =
       ((0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2]) / 255) *
       (imgData[idx + 3] / 255);
+    luminance[i] = l;
+    if (l >= 0.01) {
+      hist[Math.min(255, Math.floor(l * 255))]++;
+      validCount++;
+    }
   }
 
-  const validLum = Array.from(luminance).filter((v) => v >= 0.01).sort((a, b) => a - b);
-  const low = validLum[Math.floor(validLum.length * 0.01)] ?? 0;
-  const high = validLum[Math.floor(validLum.length * 0.99)] ?? 1;
+  let low = 0;
+  let high = 1;
+  if (validCount > 0) {
+    const lowTarget = Math.floor(validCount * 0.01);
+    const highTarget = Math.floor(validCount * 0.99);
+    let acc = 0;
+    let foundLow = false;
+    for (let b = 0; b < 256; b++) {
+      acc += hist[b];
+      if (!foundLow && acc >= lowTarget) {
+        low = b / 255;
+        foundLow = true;
+      }
+      if (acc >= highTarget) {
+        high = b / 255;
+        break;
+      }
+    }
+  }
   const maxRow = Math.min(rows, Math.ceil(rows * bottomFraction));
 
   for (let r = 0; r < maxRow; r++) {
@@ -389,7 +412,12 @@ export default function HeroCanvas({
     };
 
     let animId = 0;
+    let isVisible = true;
     const render = () => {
+      if (!isVisible || document.hidden) {
+        animId = 0;
+        return;
+      }
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cRect = canvas.getBoundingClientRect();
       const nw = Math.round(cRect.width * dpr);
@@ -470,10 +498,32 @@ export default function HeroCanvas({
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
+    const startLoop = () => {
+      if (!animId && isVisible && !document.hidden) {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+      },
+      { threshold: 0 }
+    );
+    observer.observe(canvas);
+
+    const onVisibilityChange = () => {
+      if (!document.hidden) startLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     animId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(animId);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);

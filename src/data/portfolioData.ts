@@ -378,7 +378,7 @@ export const portfolioData = {
       category: "Systems & DevSecOps",
       description:
         "A 60-FPS frameless polymorphic radial desktop firewall, Edge-AI PII sanitizer, and zero-disk DevSecOps pipeline with hardware-accelerated AST parsing, ephemeral verification, and sub-millisecond telemetry.",
-      image: "/assets/ArcP.png",
+      image: "/assets/ArcP.webp",
       live: "https://github.com/rahulchandra2004/ArcP",
       liveLabel: "GitHub Repo (Ongoing)",
       repo: "https://github.com/rahulchandra2004/ArcP",
@@ -396,7 +396,7 @@ export const portfolioData = {
       category: "Robotics & Embedded",
       description:
         "Active development of an autonomous 12 Degrees of Freedom bipedal humanoid robot. Engineered advanced gait generation algorithms utilizing Finite State Machines (FSM) and Central Pattern Generators (CPG) for stable, dynamic walking gaits and real-time posture correction.",
-      image: "/assets/Robot.png",
+      image: "/assets/Robot.webp",
       live: "https://github.com/rahulchandra2004",
       liveLabel: "GitHub Repo",
       repo: "https://github.com/rahulchandra2004",
@@ -413,7 +413,7 @@ export const portfolioData = {
       category: "Data Analytics & Power BI",
       description:
         "Comprehensive operational intelligence dashboard tracking multi-platform order volume, delivery SLA adherence, and gross merchandise value across instant delivery networks (Blinkit and Swiggy Instamart) built during the Microsoft AICTE Elevate initiative.",
-      image: "/assets/Dashboard.jpeg",
+      image: "/assets/Dashboard.webp",
       live: "https://github.com/rahulchandra2004/Quick-Commerce-Dashboard",
       liveLabel: "View Dashboard",
       repo: "https://github.com/rahulchandra2004/Quick-Commerce-Dashboard",
@@ -430,7 +430,7 @@ export const portfolioData = {
       category: "Robotics & Embedded",
       description:
         "Real-time safety-critical environmental monitoring system engineered with C++, Arduino microcontroller, and GSM modules. Automatically executes instant SMS broadcasts and emergency audible alert triggers upon threshold gas concentration breach.",
-      image: "/assets/Gas.jpeg",
+      image: "/assets/Gas.webp",
       live: "https://github.com/rahulchandra2004/gas-leakage-detection-system",
       liveLabel: "View IoT System",
       repo: "https://github.com/rahulchandra2004/gas-leakage-detection-system",
@@ -447,7 +447,7 @@ export const portfolioData = {
       category: "Computer Vision & Deep Learning",
       description:
         "Exhaustive comparative deep learning study benchmarking Convolutional Neural Networks, Deep Neural Networks, and Recurrent architectures on the MNIST image corpus, evaluating convergence speed, validation accuracy, and floating-point inference latency.",
-      image: "/assets/MNIST.jpeg",
+      image: "/assets/MNIST.webp",
       live: "https://github.com/rahulchandra2004/mnist-digit-recognition",
       liveLabel: "View Benchmark",
       repo: "https://github.com/rahulchandra2004/mnist-digit-recognition",
