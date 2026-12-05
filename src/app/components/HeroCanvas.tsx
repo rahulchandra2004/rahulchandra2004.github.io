@@ -191,8 +191,8 @@ function generateParticles(faceImg: HTMLImageElement, width: number, bottomFract
   const addParticle = (x: number, y: number, b: number, isDust: boolean) => {
     home.push(x, y);
     air.push(Math.random() * 1.2 - 0.1, Math.random() * 1.2 - 0.1, Math.random());
-    const delay = 0.2 + Math.random() * 1.1 + y * 0.45;
-    const dur = 1.65 + Math.random() * 0.65;
+    const delay = 0.45 + Math.random() * 1.3 + y * 0.55;
+    const dur = 1.95 + Math.random() * 0.75;
     info.push(b, delay, dur, Math.random());
     cellAttr.push(cell, isDust ? 1 : 0);
   };

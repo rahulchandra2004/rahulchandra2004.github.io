@@ -63,12 +63,12 @@ export default function HeroSection({ onPreloadComplete }: HeroSectionProps) {
     [heroMaskImg]
   );
 
-  // Brief initial hold on RAHUL before scrambling to PORTFOLIO
+  // Hold on RAHUL before scrambling to PORTFOLIO
   useEffect(() => {
     const timer = setTimeout(() => {
       setScrambleStarted(true);
       setInitialOverlayVisible(false);
-    }, 200);
+    }, 600);
     return () => clearTimeout(timer);
   }, []);
 
@@ -113,28 +113,28 @@ export default function HeroSection({ onPreloadComplete }: HeroSectionProps) {
               containerRef.current,
               {
                 top: isMobile ? "72%" : "74%",
-                duration: 1.4,
+                duration: 2.2,
                 ease: "power3.inOut",
               },
-              "+=0.1"
+              "+=0.25"
             );
 
             tl.fromTo(
               [roleTextRef.current, actionBtnsRef.current],
-              { y: 26, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.9, stagger: 0.15, ease: "power3.out" },
-              "-=0.85"
+              { y: 30, opacity: 0 },
+              { y: 0, opacity: 1, duration: 1.4, stagger: 0.25, ease: "power3.out" },
+              "-=1.2"
             );
 
-            tl.call(() => setCanvasPlay(true), undefined, "-=1.0");
+            tl.call(() => setCanvasPlay(true), undefined, "-=1.5");
 
             const offset = isMobile ? Math.min(32, window.innerWidth * 0.08) : Math.min(360, window.innerWidth * 0.24);
-            tl.to(leftHalfRef.current, { x: -offset, duration: 1.4, ease: "power3.out" }, "<");
-            tl.to(rightHalfRef.current, { x: offset, duration: 1.4, ease: "power3.out" }, "<");
+            tl.to(leftHalfRef.current, { x: -offset, duration: 2.2, ease: "power3.out" }, "<");
+            tl.to(rightHalfRef.current, { x: offset, duration: 2.2, ease: "power3.out" }, "<");
           });
         }
         step += 1 / 3;
-      }, 42);
+      }, 65);
     });
 
     return () => {
