@@ -36,7 +36,8 @@ const certifications = [
   { name: "Deloitte Australia - Cyber Job Simulation", org: "Deloitte Australia (Forage)", accent: "#cfc9bc", link: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/E9pA6qsdbeyEkp3ti_9PBTqmSxAf6zZTseP_696a01b32e40c7c03cee9f61_1768557076031_completion_certificate.pdf" },
   { name: "Deloitte Australia - Technology Job Simulation", org: "Deloitte Australia (Forage)", accent: "#c85635", link: "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_696a01b32e40c7c03cee9f61_1768557786670_completion_certificate.pdf" },
   { name: "Microsoft Elevate AICTE: Power BI, AI & ML, Azure", org: "Microsoft × AICTE", accent: "#cfc9bc" },
-  { name: "TCS iON Career Edge", org: "TCS", accent: "#c85635" },
+  { name: "TCS iON Career Edge: Young Professional", org: "TCS", accent: "#c85635", link: "https://www.tcsion.com/LX/vcgrade_categories/download_certificate_hub.attachment?LaunchFrom=iHUB&c_id=ictak-batch-01-975-1016&course_id=240640&file_type=pdf&type=ictak-batch-01-975-1016" },
+  { name: "TCS iON Career Edge: IT", org: "TCS", accent: "#cfc9bc", link: "https://g09.tcsion.com/LX/vcgrade_categories/download_certificate_hub.attachment?LaunchFrom=iHUB&c_id=tcs-ion-career-edge-it-for-non-it-batch-01-90-32238&course_id=8739&file_type=pdf&type=tcs-ion-career-edge-it-for-non-it-batch-01-90-32238" },
 ];
 
 export default function Education() {

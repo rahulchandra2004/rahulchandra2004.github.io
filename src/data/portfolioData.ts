@@ -576,7 +576,15 @@ export const portfolioData = {
       name: "TCS iON Career Edge: Young Professional",
       org: "Tata Consultancy Services (TCS)",
       accent: "#c85635",
+      link: "https://www.tcsion.com/LX/vcgrade_categories/download_certificate_hub.attachment?LaunchFrom=iHUB&c_id=ictak-batch-01-975-1016&course_id=240640&file_type=pdf&type=ictak-batch-01-975-1016",
       badgeId: "TCS-ION",
+    },
+    {
+      name: "TCS iON Career Edge: IT",
+      org: "Tata Consultancy Services (TCS)",
+      accent: "#cfc9bc",
+      link: "https://g09.tcsion.com/LX/vcgrade_categories/download_certificate_hub.attachment?LaunchFrom=iHUB&c_id=tcs-ion-career-edge-it-for-non-it-batch-01-90-32238&course_id=8739&file_type=pdf&type=tcs-ion-career-edge-it-for-non-it-batch-01-90-32238",
+      badgeId: "TCS-ION-IT",
     },
   ] as CertificationItem[],
   shelfItems: [
